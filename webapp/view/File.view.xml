@@ -1,0 +1,20 @@
+<mvc:View controllerName="mrg.sample.controller.File"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:upload="sap.m.upload" displayBlock="true"
+	xmlns="sap.m">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>title}">
+					<content>
+						<upload:UploadSet id="UploadSet" instantUpload="true" uploadEnabled="true" items="{Northwind>/FileSet}" beforeUploadStarts="onBeforeUploadStarts" uploadUrl="/sap/opu/odata/sap/ZFRDIO_TERR_SRV/FileSet" uploadCompleted="onUploadCompleted">
+							<upload:items>
+								<upload:UploadSetItem fileName="{Northwind>FileName}" mediaType="{Northwind>MimeType}" url="{path: 'Northwind>Id', formatter: '.getUrl'}"></upload:UploadSetItem>
+							</upload:items>
+						</upload:UploadSet>
+					</content>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

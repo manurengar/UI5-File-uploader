@@ -1,0 +1,20 @@
+  METHOD fileset_get_entityset.
+
+    DATA:
+          lt_db_files TYPE TABLE OF zfrpa_tab_dio_fi.
+
+
+    SELECT *
+      FROM zfrpa_tab_dio_fi
+      INTO  TABLE @lt_db_files.
+
+    IF sy-subrc IS INITIAL.
+      et_entityset = VALUE #( FOR wa IN lt_db_files ( id = wa-id
+                                                  file_name = wa-file_name
+                                                  mime_type = wa-mime_type
+                                                  content = wa-content ) ).
+    ENDIF.
+
+    SORT et_entityset BY file_name ASCENDING.
+
+  ENDMETHOD.
